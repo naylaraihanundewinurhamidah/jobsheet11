@@ -1,36 +1,33 @@
 import java.util.Scanner;
 
 public class HitungBalok27 {
-
-    static int hitungLuas(int pjg, int lb){
-        int Luas = pjg * lb;
-        return Luas;
+    static int hitungLuas(int pjg, int lb) {
+        return pjg * lb;
     }
 
-    static int hitungVolume(int tinggi, int a, int b){
-        int volume = hitungLuas(a , b) * tinggi;
-        return volume;
+    static int hitungVolume(int tinggi, int a, int b) {
+        return hitungLuas(a, b) * tinggi;
     }
+
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
 
-        int p, l, t, L, vol;
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Balok ke-" + i + " ---");
+            System.out.print("Masukkan panjang: ");
+            int p = input.nextInt();
+            System.out.print("Masukkan lebar  : ");
+            int l = input.nextInt();
+            System.out.print("Masukkan tinggi : ");
+            int t = input.nextInt();
 
-        System.out.print("Masukan Panjang: ");
-        p = sc.nextInt();
-
-        System.out.print("Masukan Lebar: ");
-        l = sc.nextInt();
-
-        System.out.print("Masukan Tinggi: ");
-        t = sc.nextInt();
-
-        L = hitungLuas(p , l);
-        System.out.println("Luas Persegi Panjang adalah: " + L);
-
-        vol = hitungVolume(t, p, l);
-        System.out.println("Volume Balok adalah: " + vol);
-
-        sc.close();
+            System.out.println("Luas Permukaan Balok : " + hitungLuasPermukaanBalok(p, l, t));
+            System.out.println("Volume Balok         : " + hitungVolume(t, p, l));
+        }
+        input.close();
     }
 }
