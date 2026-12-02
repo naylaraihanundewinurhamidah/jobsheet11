@@ -74,5 +74,7 @@ public class Kafe27 {
         System.out.println("\nTotal harga sebelum diskon: Rp" + totalKeseluruhan);
         System.out.println("Besar diskon              : Rp" + besarDiskon);
         System.out.println("Total yang harus dibayar  : Rp" + totalBayar);
+        
+        sc.close();
     }
 }
